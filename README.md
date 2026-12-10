@@ -1,3 +1,5 @@
+# Trello → Dust Sync
+
 ## Overview
 
 This repository contains an automated Python data pipeline designed to transform unstructured project management data from Trello into structured, LLM-optimized Markdown chunks, syncing them directly into a Dust Data Source. 
@@ -5,7 +7,7 @@ This repository contains an automated Python data pipeline designed to transform
 This infrastructure enables a downstream Dust AI Agent to act as an instant "Changelog Writer" and assist customer support teams with real-time deployment and release status queries.
 
 ## Full Technical Documentation
-The comprehensive architectural write-up—including detailed data workflows, unit testing strategies, alternative approaches handled, and our Push API vs. Remote MCP Server trade-off analysis—is fully detailed in the accompanying document located in this directory: Dust - Assignment Henry Sparrow.pdf
+The comprehensive architectural write-up—including detailed data workflows, unit testing strategies, alternative approaches handled, and our Push API vs. Remote MCP Server trade-off analysis—is fully detailed in the accompanying document located in this directory: [Dust - Assignment Henry Sparrow.pdf](<Dust - Assignment Henry Sparrow.pdf>)
 
 ---
 
@@ -30,5 +32,15 @@ python3 trello_dust_sync.py
 ```
 
 ### 3. Enabling the Automation (Cron)
-The script is designed to run as a stateless utility. To automate the sync on a recurring 1-minute block (as configured for this demo), you can apply the provided cron rule in crontab.txt to your system
+The script is designed to run as a stateless utility. To automate the sync on a recurring 1-minute block (as configured for this demo), add the rule from [`crontab.txt`](crontab.txt) to your crontab:
+
+```bash
+# Open your crontab for editing
+crontab -e
+
+# Then paste this line, replacing /path/to/trello_dust_sync with the absolute path to this repo
+* * * * * cd /path/to/trello_dust_sync && /usr/bin/env python3 trello_dust_sync.py >> sync.log 2>&1
+```
+
+Each run's output is appended to `sync.log` (gitignored).
 

@@ -1,0 +1,4 @@
+# Trello → Dust sync: runs every minute.
+# Replace /path/to/trello_dust_sync with the absolute path to this repo,
+# then add the line below via `crontab -e`.
+* * * * * cd /path/to/trello_dust_sync && /usr/bin/env python3 trello_dust_sync.py >> sync.log 2>&1
